@@ -1,0 +1,11 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>tweak wasm demo</title>
+<script>globalThis.TWEAK_SERVER = "http://localhost:7333";</script>
+<script src="wasm_exec.js"></script><!-- copy from $(go env GOROOT)/misc/wasm/ -->
+<script>
+  const go = new Go();
+  WebAssembly.instantiateStreaming(fetch("game.wasm"), go.importObject)
+    .then(r => go.run(r.instance));
+</script>
+<p>open the devtools console — values follow your source edits live</p>
